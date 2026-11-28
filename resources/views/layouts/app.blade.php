@@ -244,7 +244,7 @@
 
 <header>
     <a href="{{ url('/') }}" class="logo">Vinyl Groove</a>
-    <nav>
+    <nav style="align-items: center;">
         <a href="{{ url('/') }}">Головна</a>
         <a href="{{ route('vinyls.index') }}">Каталог вінілу</a>
         <a href="{{ url('/genres/rock') }}">Rock</a>
@@ -256,6 +256,25 @@
         <a href="{{ url('/contact') }}">Контакти</a>
         <a href="{{ route('country.index') }}">Країни</a>
         <a href="{{ route('stats.pages') }}">Статистика</a>
+
+        @auth
+            <a href="{{ route('dashboard') }}">Кабінет</a>
+            <a href="{{ route('vinyls.create') }}">+ Додати платівку</a>
+            <a href="{{ route('blog.admin') }}">Керування блогом</a>
+            <a href="{{ route('users.index') }}">Користувачі</a>
+            <a href="{{ route('profile.edit') }}">Мій профіль</a>
+            <form method="POST" action="{{ route('logout') }}" style="display: inline; margin: 0;">
+                @csrf
+                <button type="submit" style="background: none; border: none; color: #d4af37; cursor: pointer; font-size: 15px; font-family: inherit; padding: 0;">
+                    Вийти ({{ auth()->user()->name }})
+                </button>
+            </form>
+        @endauth
+
+        @guest
+            <a href="{{ route('login') }}">Увійти</a>
+            <a href="{{ route('register') }}">Реєстрація</a>
+        @endguest
     </nav>
 </header>
 
@@ -266,6 +285,7 @@
 <footer>
     <div class="footer-content">
         <p>&copy; {{ date('Y') }} Інтернет-магазин вінілових платівок «Vinyl Groove».</p>
+        <p>Бобрик Н. С. РЕ-41</p>
     </div>
     <div class="footer-links">
         <a href="#">Доставка та оплата</a>

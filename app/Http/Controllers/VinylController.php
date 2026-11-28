@@ -44,7 +44,10 @@ class VinylController extends Controller
     {
         $data = $request->validated();
 
-        $vinyl = Vinyl::create(Arr::except($data, ['genres']));
+        $vinyl = Vinyl::create([
+            ...Arr::except($data, ['genres']),
+            'user_id' => auth()->id(),
+        ]);
         $vinyl->genres()->sync($data['genres'] ?? []);
 
         return redirect()->route('vinyls.show', $vinyl);

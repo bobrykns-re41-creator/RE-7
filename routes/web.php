@@ -8,6 +8,8 @@ use App\Http\Controllers\VinylController;
 use App\Http\Middleware\TrackVisit;
 use App\Http\Controllers\StatsController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -47,12 +49,6 @@ Route::resource(
     CountryController::class
 );
 
-Route::resource('vinyls', VinylController::class);
-
-Route::get('/', function () {
-    return view('welcome');
-});
-
 Route::get('/stats',[StatsController::class, 'pages'])
     ->name('stats.pages');
 
@@ -63,20 +59,40 @@ Route::get(
 
 Route::get('/stats/popular', [StatsController::class, 'popularVinyls'])->name('stats.popular');
 
-Route::get(
-    '/blog/admin',
-    [BlogController::class, 'admin']
-)->name('blog.admin');
+// Захищені маршрути
+Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', function () {
+        $myVinyls = auth()->user()
+            ->vinyls()
+            ->with('genres')
+            ->latest()
+            ->get();
 
-Route::get(
-    '/blog/{blog}/tags',
-    [BlogController::class, 'tags']
-)->name('blog.tags');
-Route::post(
-    '/blog/{blog}/tags',
-    [BlogController::class, 'tagsStore']
-)->name('blog.tags.store');
+        return view('dashboard', compact('myVinyls'));
+    })->name('dashboard');
 
-Route::resource('blog', BlogController::class);
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-Route::resource('filters', FilterController::class)->except(['show']);
+    // Керування каталогом вінілу
+    Route::resource('vinyls', VinylController::class)->except(['index', 'show']);
+
+    Route::get('/blog/admin', [BlogController::class, 'admin'])->name('blog.admin');
+    Route::get('/blog/{blog}/tags', [BlogController::class, 'tags'])->name('blog.tags');
+    Route::post('/blog/{blog}/tags', [BlogController::class, 'tagsStore'])->name('blog.tags.store');
+    Route::resource('blog', BlogController::class)->except(['index', 'show']);
+
+    Route::resource('filters', FilterController::class)->except(['show']);
+
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
+});
+
+// Публічні маршрути каталогу вінілу
+Route::get('/vinyls', [VinylController::class, 'index'])->name('vinyls.index');
+Route::get('/vinyls/{vinyl}', [VinylController::class, 'show'])->name('vinyls.show');
+
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{blog}', [BlogController::class, 'show'])->name('blog.show');
+
+require __DIR__ . '/auth.php';
