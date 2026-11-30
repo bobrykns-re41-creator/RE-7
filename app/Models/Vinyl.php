@@ -3,12 +3,18 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Vinyl extends Model
 {
-    protected $fillable = ['title', 'artist', 'genre', 'year', 'price'];
+    protected $fillable = ['user_id', 'title', 'artist', 'genre', 'year', 'price'];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public function translations(): HasMany
     {

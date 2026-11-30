@@ -4,6 +4,11 @@ import './bootstrap';
 import $ from 'jquery';
 import select2 from 'select2';
 import 'select2/dist/css/select2.css';
+import Alpine from 'alpinejs';
+
+window.Alpine = Alpine;
+Alpine.start();
+
 window.$ = window.jQuery = $;
 select2(window, $);
 $(function () {
