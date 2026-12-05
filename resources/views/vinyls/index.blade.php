@@ -17,9 +17,9 @@
     <div style="background: #1a1a1a; padding: 30px; border-radius: 8px; color: #fff; text-align: left;">
         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; padding-bottom: 15px; margin-bottom: 20px;">
             <h1 style="color: #d4af37; margin: 0;">Каталог платівок</h1>
-            @auth
+            @can('create', \App\Models\Vinyl::class)
                 <a href="{{ route('vinyls.create') }}" style="background: #d4af37; color: #1a1a1a; padding: 10px 20px; text-decoration: none; font-weight: bold; border-radius: 4px;">+ Додати платівку</a>
-            @endauth
+            @endcan
         </div>
 
         <form method="GET" action="{{ route('vinyls.index') }}" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px;">
@@ -82,9 +82,9 @@
                     <td style="padding: 12px;">{{ number_format($vinyl->price, 2, ',', ' ') }}</td>
                     <td style="padding: 12px; display: flex; gap: 10px;">
                         <a href="{{ route('vinyls.show', $vinyl) }}" style="color: #4CAF50; text-decoration: none;">Огляд</a>
-                        @auth
+                        @can('update', $vinyl)
                             <a href="{{ route('vinyls.edit', $vinyl) }}" style="color: #2196F3; text-decoration: none;">Редагувати</a>
-                        @endauth
+                        @endcan
                     </td>
                 </tr>
             @empty

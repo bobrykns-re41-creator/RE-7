@@ -259,10 +259,25 @@
 
         @auth
             <a href="{{ route('dashboard') }}">Кабінет</a>
-            <a href="{{ route('vinyls.create') }}">+ Додати платівку</a>
-            <a href="{{ route('blog.admin') }}">Керування блогом</a>
-            <a href="{{ route('users.index') }}">Користувачі</a>
+
+            @can('create', \App\Models\Vinyl::class)
+                <a href="{{ route('vinyls.create') }}">+ Додати платівку</a>
+            @endcan
+
+            @can('create', \App\Models\Blog::class)
+                <a href="{{ route('blog.admin') }}">Керування блогом</a>
+            @endcan
+
+            @can('viewAny', \App\Models\User::class)
+                <a href="{{ route('users.index') }}">Користувачі</a>
+            @endcan
+
             <a href="{{ route('profile.edit') }}">Мій профіль</a>
+
+            @hasanyrole('admin|author')
+            <a href="{{ route('cabinet') }}">Кабінет CMS</a>
+            @endhasanyrole
+
             <form method="POST" action="{{ route('logout') }}" style="display: inline; margin: 0;">
                 @csrf
                 <button type="submit" style="background: none; border: none; color: #d4af37; cursor: pointer; font-size: 15px; font-family: inherit; padding: 0;">
@@ -270,7 +285,6 @@
                 </button>
             </form>
         @endauth
-
         @guest
             <a href="{{ route('login') }}">Увійти</a>
             <a href="{{ route('register') }}">Реєстрація</a>
