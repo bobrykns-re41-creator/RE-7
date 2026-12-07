@@ -41,15 +41,20 @@
         </div>
 
         <div style="display: flex; gap: 15px; margin-top: 30px; align-items: center;">
-            @auth
+            @can('update', $vinyl)
                 <a href="{{ route('vinyls.edit', $vinyl) }}" style="background: #2196F3; color: #fff; padding: 10px 20px; text-decoration: none; border-radius: 4px; font-weight: bold;">Редагувати</a>
+            @endcan
 
+            @can('delete', $vinyl)
                 <form method="POST" action="{{ route('vinyls.destroy', $vinyl) }}" style="margin: 0;" onsubmit="return confirm('Дійсно видалити цю платівку?');">
                     @csrf
                     @method('DELETE')
                     <button type="submit" style="background: #ff5252; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; font-weight: bold; cursor: pointer;">Видалити</button>
                 </form>
-            @endauth
+            @endcan
+
+            <a href="{{ route('vinyls.index') }}" style="margin-left: auto; color: #aaa; text-decoration: none;">← Назад до каталогу</a>
+        </div>
 
             <a href="{{ route('vinyls.index') }}" style="margin-left: auto; color: #aaa; text-decoration: none;">← Назад до каталогу</a>
         </div>

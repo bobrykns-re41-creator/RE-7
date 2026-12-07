@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use App\Models\Genre;
 use Illuminate\Support\Arr;
 use App\Queries\VinylFilter;
+use Illuminate\Support\Facades\Gate;
 
 class VinylController extends Controller
 {
@@ -34,6 +35,7 @@ class VinylController extends Controller
 
     public function create()
     {
+        Gate::authorize('create', Vinyl::class);
         return view('vinyls.create', [
             'genres' => Genre::orderBy('name')->pluck('name', 'genre_id'),
             'selected' => [],
@@ -42,6 +44,7 @@ class VinylController extends Controller
 
     public function store(VinylRequest $request)
     {
+        Gate::authorize('create', Vinyl::class);
         $data = $request->validated();
 
         $vinyl = Vinyl::create([
@@ -62,6 +65,7 @@ class VinylController extends Controller
 
     public function edit(Vinyl $vinyl)
     {
+        Gate::authorize('update', $vinyl);
         $vinyl->load('genres');
 
         return view('vinyls.edit', [
@@ -73,6 +77,7 @@ class VinylController extends Controller
 
     public function update(VinylRequest $request, Vinyl $vinyl)
     {
+        Gate::authorize('update', $vinyl);
         $data = $request->validated();
 
         $vinyl->update(Arr::except($data, ['genres']));
@@ -83,6 +88,7 @@ class VinylController extends Controller
 
     public function destroy(Vinyl $vinyl)
     {
+        Gate::authorize('delete', $vinyl);
         $vinyl->delete();
         return redirect()->route('vinyls.index');
     }
